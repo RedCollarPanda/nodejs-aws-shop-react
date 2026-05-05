@@ -25,7 +25,7 @@ dist-ssr
 *.sln
 *.sw?
 
-# Secrets / credentials (do not commit)
+# Secrets / credentials
 .env
 .env.*
 !.env.example
