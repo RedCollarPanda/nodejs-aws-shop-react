@@ -24,3 +24,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Secrets / credentials (do not commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+.aws/
+aws-exports.js
