@@ -7,13 +7,14 @@ import AccountCircle from "@mui/icons-material/AccountCircle";
 import MenuItem from "@mui/material/MenuItem";
 import Menu from "@mui/material/Menu";
 import Cart from "~/components/MainLayout/components/Cart";
-import { Link as RouterLink } from "react-router-dom";
+import { Link as RouterLink, useNavigate } from "react-router-dom";
 import Link from "@mui/material/Link";
 
 export default function Header() {
+  const navigate = useNavigate();
   const [anchorEl, setAnchorEl] = React.useState<null | HTMLElement>(null);
   const open = Boolean(anchorEl);
-  const auth = true;
+  const isLoggedIn = Boolean(localStorage.getItem("authorization_token"));
 
   const handleMenu = (event: React.MouseEvent<HTMLElement>) => {
     setAnchorEl(event.currentTarget);
@@ -21,6 +22,12 @@ export default function Header() {
 
   const handleClose = () => {
     setAnchorEl(null);
+  };
+
+  const handleLogout = () => {
+    localStorage.removeItem("authorization_token");
+    handleClose();
+    navigate("/login");
   };
 
   return (
@@ -37,50 +44,55 @@ export default function Header() {
           </Link>
         </Typography>
 
-        {auth && (
-          <div>
-            <IconButton
-              aria-label="account of current user"
-              aria-controls="menu-appbar"
-              aria-haspopup="true"
-              onClick={handleMenu}
-              color="inherit"
-              size="large"
+        <div>
+          <IconButton
+            aria-label="account of current user"
+            aria-controls="menu-appbar"
+            aria-haspopup="true"
+            onClick={handleMenu}
+            color="inherit"
+            size="large"
+          >
+            <AccountCircle />
+          </IconButton>
+          <Menu
+            id="menu-appbar"
+            anchorEl={anchorEl}
+            anchorOrigin={{
+              vertical: "top",
+              horizontal: "right",
+            }}
+            keepMounted
+            transformOrigin={{
+              vertical: "top",
+              horizontal: "right",
+            }}
+            open={open}
+            onClose={handleClose}
+          >
+            <MenuItem
+              component={RouterLink}
+              to="/admin/orders"
+              onClick={handleClose}
             >
-              <AccountCircle />
-            </IconButton>
-            <Menu
-              id="menu-appbar"
-              anchorEl={anchorEl}
-              anchorOrigin={{
-                vertical: "top",
-                horizontal: "right",
-              }}
-              keepMounted
-              transformOrigin={{
-                vertical: "top",
-                horizontal: "right",
-              }}
-              open={open}
-              onClose={handleClose}
+              Manage orders
+            </MenuItem>
+            <MenuItem
+              component={RouterLink}
+              to="/admin/products"
+              onClick={handleClose}
             >
-              <MenuItem
-                component={RouterLink}
-                to="/admin/orders"
-                onClick={handleClose}
-              >
-                Manage orders
+              Manage products
+            </MenuItem>
+            {isLoggedIn ? (
+              <MenuItem onClick={handleLogout}>Logout</MenuItem>
+            ) : (
+              <MenuItem component={RouterLink} to="/login" onClick={handleClose}>
+                Login
               </MenuItem>
-              <MenuItem
-                component={RouterLink}
-                to="/admin/products"
-                onClick={handleClose}
-              >
-                Manage products
-              </MenuItem>
-            </Menu>
-          </div>
-        )}
+            )}
+          </Menu>
+        </div>
         <Cart />
       </Toolbar>
     </AppBar>
