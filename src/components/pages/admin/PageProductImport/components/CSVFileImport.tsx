@@ -31,9 +31,7 @@ export default function CSVFileImport({ url, title }: CSVFileImportProps) {
       method: "GET",
       url,
       params: { name: encodeURIComponent(file.name) },
-      headers: {
-        Authorization: `Basic ${authToken}`,
-      },
+      headers: authToken ? { Authorization: `Basic ${authToken}` } : {},
     });
 
     console.log("Uploading to: ", response.data);
